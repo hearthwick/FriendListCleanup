@@ -17,6 +17,7 @@
       "lodestone"
     ],
     "RepoUrl": "https://github.com/hearthwick/FriendListCleanup",
+    "IconUrl": "https://raw.githubusercontent.com/hearthwick/FriendListCleanup/main/images/icon.png",
     "DownloadLinkInstall": "https://github.com/hearthwick/FriendListCleanup/releases/latest/download/latest.zip",
     "DownloadLinkUpdate": "https://github.com/hearthwick/FriendListCleanup/releases/latest/download/latest.zip",
     "DownloadLinkTesting": "https://github.com/hearthwick/FriendListCleanup/releases/latest/download/latest.zip",
