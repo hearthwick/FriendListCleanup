@@ -76,6 +76,20 @@ public sealed class DataStoreTests : IDisposable
         Assert.Equal(500, config.RequestDelayMs);
     }
 
+    [Fact]
+    public void Upgrading_to_v5_looks_again_for_friends_who_were_not_found()
+    {
+        var json = JObject.Parse(Sample(4));
+        json["Records"]!["2"]!["ScanVersion"] = 2;
+        File.WriteAllText(DataFile, json.ToString());
+
+        var config = NewStore().Load();
+
+        Assert.Equal(0, config.Records[2].ScanVersion);
+        Assert.False(config.Records[2].NotPublic); // not guessed: the next scan decides
+        Assert.Equal(2, config.Records[1].ScanVersion);
+    }
+
     [Theory, MemberData(nameof(AllVersions))]
     public void The_original_file_is_backed_up_before_anything_changes(int version)
     {

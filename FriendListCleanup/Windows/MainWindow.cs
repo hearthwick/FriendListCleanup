@@ -32,7 +32,7 @@ public sealed class MainWindow : Window
     private readonly record struct Row(
         ulong ContentId, string Name, string World, string LodestoneUrl,
         int? TopJobLevel, int? JobsAtCap, DateTime? NewestUtc, bool AchievementsPublic, bool Checked,
-        DateTime? FriendedUtc, DateTime? LastSeenOnlineUtc, string? LastSeenZone, DateTime? LastChangeUtc, DateTime? FingerprintFirstUtc, string? LastChangeSections,
+        DateTime? FriendedUtc, DateTime? LastSeenOnlineUtc, string? LastSeenZone, DateTime? LastChangeUtc, DateTime? FingerprintFirstUtc, string? LastChangeSections, string? NotPublicReason,
         Verdict Verdict, string Reason, bool Starred);
 
     private static readonly Verdict[] SummaryOrder =
@@ -198,7 +198,8 @@ public sealed class MainWindow : Window
                     var (verdict, reason) = VerdictRules.Evaluate(r, now, cfg, ages);
                     return new Row(r.ContentId, r.Name, r.World, r.LodestoneUrl,
                         r.TopJobLevel, r.JobsAtCap, r.NewestAchievementUtc, r.AchievementsPublic, r.CheckedUtc is not null,
-                        r.FriendedUtc, r.LastSeenOnlineUtc, r.LastSeenZone, r.LastChangeUtc, r.FingerprintFirstUtc, r.LastChangeSections, verdict, reason, r.Starred);
+                        r.FriendedUtc, r.LastSeenOnlineUtc, r.LastSeenZone, r.LastChangeUtc, r.FingerprintFirstUtc, r.LastChangeSections,
+                        r.NotPublic ? r.Problem ?? "No public Lodestone page" : null, verdict, reason, r.Starred);
                 })
                 // Best removal candidates first (starred friends last), then oldest achievement first, then by name.
                 .OrderBy(r => r.Starred)
@@ -389,7 +390,15 @@ public sealed class MainWindow : Window
 
             // Profile change: when we last saw their Lodestone profile change between two scans.
             ImGui.TableNextColumn();
-            if (row.LastChangeUtc is { } changedAt)
+            if (row.NotPublicReason is { } notPublic)
+            {
+                ImGui.TextDisabled("Not Public");
+                if (ImGui.IsItemHovered())
+                    ImGui.SetTooltip(row.LastChangeUtc is { } lastChange
+                        ? $"{notPublic}\nLast change seen: {lastChange.ToLocalTime():MMM d, yyyy} ({row.LastChangeSections})"
+                        : notPublic);
+            }
+            else if (row.LastChangeUtc is { } changedAt)
             {
                 ImGui.TextColored(ImGuiColors.HealerGreen, changedAt.ToLocalTime().ToString("MMM d, yyyy"));
                 if (ImGui.IsItemHovered())

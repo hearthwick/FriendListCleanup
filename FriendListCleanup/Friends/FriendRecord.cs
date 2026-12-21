@@ -31,6 +31,12 @@ public class FriendRecord
     /// <summary>The number in the friend's Lodestone URL. Saved so later scans skip the search step.</summary>
     public string? LodestoneId { get; set; }
 
+    /// <summary>
+    /// True when the last working check found no public Lodestone page for this friend: their profile is private, or a
+    /// working search didn't list them. <see cref="Problem"/> says which. It never means they're gone: only the game knows that.
+    /// </summary>
+    public bool NotPublic { get; set; }
+
     /// <summary>False when the friend hides achievements on the Lodestone.</summary>
     public bool AchievementsPublic { get; set; }
 

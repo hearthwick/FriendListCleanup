@@ -23,7 +23,7 @@ namespace FriendListCleanup;
 public class Configuration : IPluginConfiguration
 {
     /// <summary>The data version this build reads and writes.</summary>
-    public const int CurrentVersion = 4;
+    public const int CurrentVersion = 5;
 
     public int Version { get; set; } = CurrentVersion;
 
@@ -127,6 +127,19 @@ public class Configuration : IPluginConfiguration
             }
 
             Version = 4;
+        }
+
+        if (Version < 5)
+        {
+            // v5: friends can now be marked "not public". An older "couldn't find them" could also have been an outage,
+            // so look again instead of guessing.
+            foreach (var r in Records.Values)
+            {
+                if (r.Problem is "Couldn't find them on the Lodestone" or "Lodestone page not found")
+                    r.ScanVersion = 0;
+            }
+
+            Version = 5;
         }
     }
 }

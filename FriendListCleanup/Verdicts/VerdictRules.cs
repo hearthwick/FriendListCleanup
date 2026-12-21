@@ -20,6 +20,7 @@ public enum Verdict
 ///
 ///   1. Gone: the game shows them as "(Unable to Retrieve)". Added recently: New friend. Seen online recently: Active.
 ///   2. Their Lodestone profile changed between two scans → Active (the strongest evidence we have).
+///      No public Lodestone page: Can't tell, never inactive.
 ///   3. Public achievements: newest within the cutoff → Active, older → Likely inactive.
 ///   4. Hidden achievements: no job at the level cap → Possibly inactive, otherwise Can't tell.
 ///   Then, for 3 and 4: a profile that hasn't changed at all for a long stretch moves one step more inactive,
@@ -39,9 +40,6 @@ public static class VerdictRules
         if (r.CheckedUtc is null)
             return (Verdict.NotChecked, "Not scanned yet");
 
-        if (r.LodestoneId is null)
-            return (Verdict.CantTell, r.Problem ?? "Couldn't find them on the Lodestone");
-
         // Seen online in your game recently: they're playing.
         if (r.LastSeenOnlineUtc is { } seen && (nowUtc - seen).TotalDays <= cfg.InactiveAfterDays)
         {
@@ -54,6 +52,15 @@ public static class VerdictRules
         {
             var from = r.LastChangeWindowStartUtc is { } start ? $" between {Day(start)} and {Day(changed)}" : $" by {Day(changed)}";
             return (Verdict.Active, $"Profile changed{from} ({r.LastChangeSections})");
+        }
+
+        // No public page: older achievements can still show they played recently, but nothing we saved before may count
+        // against them, however long it's been.
+        if (r.NotPublic || r.LodestoneId is null)
+        {
+            if (r.NewestAchievementUtc is { } newestKnown && (nowUtc - newestKnown).TotalDays <= cfg.InactiveAfterDays)
+                return (Verdict.Active, $"Achievement {(int)(nowUtc - newestKnown).TotalDays} days ago");
+            return (Verdict.CantTell, r.Problem ?? "Couldn't find them on the Lodestone");
         }
 
         Verdict verdict;

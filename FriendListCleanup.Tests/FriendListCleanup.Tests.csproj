@@ -1,6 +1,6 @@
 <Project Sdk="Microsoft.NET.Sdk">
   <!--
-    Checks that saved data survives updates, damage and downgrades. Run with: dotnet test FriendListCleanup.Tests
+    Checks that saved data survives updates, damage and downgrades, and that Lodestone lookups are read correctly. Run with: dotnet test FriendListCleanup.Tests
     Compiles the few files involved directly, so it needs neither the game nor Dalamud and runs on any system.
   -->
   <PropertyGroup>
@@ -13,6 +13,9 @@
     <Compile Include="../FriendListCleanup/Configuration.cs" Link="Plugin/Configuration.cs" />
     <Compile Include="../FriendListCleanup/Friends/FriendRecord.cs" Link="Plugin/FriendRecord.cs" />
     <Compile Include="../FriendListCleanup/Storage/DataStore.cs" Link="Plugin/DataStore.cs" />
+    <Compile Include="../FriendListCleanup/Lodestone/*.cs" LinkBase="Plugin" />
+    <Compile Include="../FriendListCleanup/Scanning/FriendChecker.cs" Link="Plugin/FriendChecker.cs" />
+    <Compile Include="../FriendListCleanup/Verdicts/*.cs" LinkBase="Plugin" />
     <None Include="Samples/*.json" CopyToOutputDirectory="PreserveNewest" />
   </ItemGroup>
   <ItemGroup>
