@@ -1,17 +1,31 @@
 using System;
 using System.Collections.Generic;
 using Dalamud.Configuration;
+using FriendListCleanup.Storage;
+using Newtonsoft.Json;
+using Newtonsoft.Json.Linq;
 
 namespace FriendListCleanup;
 
 /// <summary>
 /// Settings and saved scan results. Dalamud stores this as JSON in the plugin's config folder,
 /// so results survive a game restart and a second scan only rechecks stale friends.
+///
+/// Changing what we save (this class or <see cref="FriendRecord"/>):
+///   - New field: just add it, with a default that means "not known yet". Older files load fine without it.
+///   - Renamed field, or one whose type or meaning changes: raise <see cref="CurrentVersion"/> and add a step to
+///     <see cref="Upgrade"/> that converts the old data.
+///   - Removed field: just remove it. The old values stay in the file, in <see cref="UnknownFields"/>.
+///   - Never edit an old upgrade step, and add a sample file for each new version to the tests.
+///   - Don't rename the plugin's assembly or add a second IPluginConfiguration class: Dalamud finds this file by those.
 /// </summary>
 [Serializable]
 public class Configuration : IPluginConfiguration
 {
-    public int Version { get; set; } = 4;
+    /// <summary>The data version this build reads and writes.</summary>
+    public const int CurrentVersion = 4;
+
+    public int Version { get; set; } = CurrentVersion;
 
     /// <summary>A newest achievement older than this many days counts as "likely inactive".</summary>
     public int InactiveAfterDays { get; set; } = 365;
@@ -58,9 +72,26 @@ public class Configuration : IPluginConfiguration
     /// <summary>Saved Lodestone results, keyed by the friend's content ID.</summary>
     public Dictionary<ulong, FriendRecord> Records { get; set; } = new();
 
-    public void Save() => Plugin.PluginInterface.SavePluginConfig(this);
+    /// <summary>Fields in the file that this version doesn't know. Kept and saved again, so they're never lost.</summary>
+    [JsonExtensionData]
+    private IDictionary<string, JToken>? UnknownFields { get; set; }
 
-    /// <summary>Brings settings saved by older versions up to date.</summary>
+    /// <summary>Guards the records, which the scan writes while the windows read them and saving goes through them all.</summary>
+    internal readonly object Gate = new();
+
+    /// <summary>Where this gets saved. Set when it's loaded.</summary>
+    internal DataStore? Store;
+
+    public void Save()
+    {
+        lock (Gate)
+            Store?.Save(this);
+    }
+
+    /// <summary>
+    /// Brings data saved by older versions up to date, one step at a time. Doesn't save: <see cref="DataStore"/> backs up
+    /// the original file first and saves once every step has worked.
+    /// </summary>
     public void Upgrade()
     {
         if (Version < 2)
@@ -69,7 +100,6 @@ public class Configuration : IPluginConfiguration
             if (RequestDelayMs == 1000)
                 RequestDelayMs = 500;
             Version = 2;
-            Save();
         }
 
         if (Version < 3)
@@ -85,7 +115,6 @@ public class Configuration : IPluginConfiguration
             }
 
             Version = 3;
-            Save();
         }
 
         if (Version < 4)
@@ -98,7 +127,6 @@ public class Configuration : IPluginConfiguration
             }
 
             Version = 4;
-            Save();
         }
     }
 }

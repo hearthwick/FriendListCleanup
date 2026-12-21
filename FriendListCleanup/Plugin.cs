@@ -1,4 +1,5 @@
 using System;
+using System.IO;
 using Dalamud.Game.Command;
 using Dalamud.Interface.Windowing;
 using Dalamud.IoC;
@@ -6,6 +7,7 @@ using Dalamud.Plugin;
 using Dalamud.Plugin.Services;
 using FriendListCleanup.Friends;
 using FriendListCleanup.Scanning;
+using FriendListCleanup.Storage;
 using FriendListCleanup.Windows;
 
 namespace FriendListCleanup;
@@ -22,10 +24,12 @@ public sealed class Plugin : IDalamudPlugin
     [PluginService] internal static IGameInteropProvider GameInterop { get; private set; } = null!;
     [PluginService] internal static IGameGui GameGui { get; private set; } = null!;
     [PluginService] internal static IDtrBar DtrBar { get; private set; } = null!;
+    [PluginService] internal static IReliableFileStorage FileStorage { get; private set; } = null!;
 
     private const string ShortCommand = "/flc";
     private const string LongCommand = "/flcleanup";
 
+    public DataStore DataStore { get; }
     public Configuration Configuration { get; }
     public Scanner Scanner { get; }
     public FriendRemover Remover { get; }
@@ -48,8 +52,14 @@ public sealed class Plugin : IDalamudPlugin
 
     public Plugin()
     {
-        Configuration = PluginInterface.GetPluginConfig() as Configuration ?? new Configuration();
-        Configuration.Upgrade();
+        var dataFile = PluginInterface.ConfigFile.FullName;
+        DataStore = new DataStore(
+            dataFile,
+            Path.Combine(PluginInterface.GetPluginConfigDirectory(), "backups"),
+            () => ReadDalamudCopy(dataFile),
+            config => PluginInterface.SavePluginConfig(config),
+            (ex, message) => Log.Warning(ex, message));
+        Configuration = DataStore.Load();
         Scanner = new Scanner(Configuration);
         Remover = new FriendRemover(Configuration, Scanner);
 
@@ -108,9 +118,26 @@ public sealed class Plugin : IDalamudPlugin
 #endif
         Scanner.Dispose();
 
+        // Keep anything noticed since the last save, then make sure nothing from this copy of the plugin saves again.
+        Configuration.Save();
+        DataStore.Close();
+
         if (shortCommandRegistered)
             CommandManager.RemoveHandler(ShortCommand);
         CommandManager.RemoveHandler(LongCommand);
+    }
+
+    /// <summary>Dalamud keeps a copy of our last save in its own database. Null if it doesn't have one.</summary>
+    private static byte[]? ReadDalamudCopy(string dataFile)
+    {
+        try
+        {
+            return FileStorage.ReadAllBytesAsync(dataFile, forceBackup: true).GetAwaiter().GetResult();
+        }
+        catch (FileNotFoundException)
+        {
+            return null;
+        }
     }
 
     /// <summary>
@@ -172,8 +199,7 @@ public sealed class Plugin : IDalamudPlugin
 
         // Save sightings every ~10 minutes so they survive a game restart.
         if (++passiveChecks % 20 == 0)
-            lock (Scanner.Gate)
-                Configuration.Save();
+            Configuration.Save();
     }
 
     /// <summary>Feedback from the last verdict click, shown under the toolbar. Null when there's nothing to say.</summary>

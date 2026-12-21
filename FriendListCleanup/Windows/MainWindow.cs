@@ -86,6 +86,12 @@ public sealed class MainWindow : Window
 
         DrawToolbar();
 
+        if (plugin.DataStore.Notice is { } notice)
+        {
+            using var colour = ImRaii.PushColor(ImGuiCol.Text, ImGuiColors.DalamudOrange);
+            ImGui.TextWrapped(notice);
+        }
+
         var rows = BuildRows();
         if (rows.Count == 0)
         {

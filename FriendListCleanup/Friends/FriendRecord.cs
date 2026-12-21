@@ -1,5 +1,8 @@
 using System;
 using System.Collections.Generic;
+using System.Runtime.Serialization;
+using Newtonsoft.Json;
+using Newtonsoft.Json.Linq;
 
 namespace FriendListCleanup;
 
@@ -98,6 +101,17 @@ public class FriendRecord
 
     /// <summary>Why the last check failed, if it did. Shown as a tooltip.</summary>
     public string? Problem { get; set; }
+
+    /// <summary>Fields in the file that this version doesn't know. Kept and saved again, so they're never lost.</summary>
+    [JsonExtensionData]
+    private IDictionary<string, JToken>? UnknownFields { get; set; }
+
+    /// <summary>
+    /// LodestoneUrl is worked out, not loaded, so Json.NET hands the saved one to <see cref="UnknownFields"/>.
+    /// Drop it there, or every save would write it twice.
+    /// </summary>
+    [OnDeserialized]
+    private void AfterLoading(StreamingContext context) => UnknownFields?.Remove(nameof(LodestoneUrl));
 
     public string LodestoneUrl => LodestoneId is null
         ? string.Empty
