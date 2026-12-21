@@ -26,9 +26,10 @@ public sealed partial class LodestoneClient : IDisposable
             BaseAddress = new Uri(BaseUrl),
             Timeout = TimeSpan.FromSeconds(20),
         };
-        // A normal browser user agent: the Lodestone serves some tools differently without one.
+        // Say who we are: the plugin's name and version, and where to find it.
+        var version = typeof(LodestoneClient).Assembly.GetName().Version;
         http.DefaultRequestHeaders.UserAgent.ParseAdd(
-            "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/130.0 Safari/537.36");
+            $"FriendListCleanup/{version} (+https://github.com/hearthwick/FriendListCleanup)");
     }
 
     /// <summary>
