@@ -1,7 +1,6 @@
 using System.Numerics;
 using Dalamud.Bindings.ImGui;
-using Dalamud.Interface.Utility;
-using Dalamud.Interface.Utility.Raii;
+using Dalamud.Interface.Windowing;
 using FFXIVClientStructs.FFXIV.Component.GUI;
 
 namespace FriendListCleanup.Friends;
@@ -10,25 +9,42 @@ namespace FriendListCleanup.Friends;
 /// A small "FLC" button in the Social window's title bar, just left of the blue button, shown while the Friend List tab is open.
 /// It's drawn on top of the game's interface (an overlay that follows the window), not added to the game's own UI,
 /// so it can't break the Social window; it only reads where things are.
+/// Dalamud's window system opens and closes the ImGui window for us, even if drawing the button fails.
 /// </summary>
-public sealed unsafe class FriendListButton
+public sealed unsafe class FriendListButton : Window
 {
     private const float Gap = 6f;
 
     private readonly Plugin plugin;
     private bool loggedPlacement;
 
-    public FriendListButton(Plugin plugin) => this.plugin = plugin;
+    public FriendListButton(Plugin plugin) : base("##FriendListCleanupShortcut",
+        ImGuiWindowFlags.NoDecoration | ImGuiWindowFlags.AlwaysAutoResize | ImGuiWindowFlags.NoSavedSettings |
+        ImGuiWindowFlags.NoFocusOnAppearing | ImGuiWindowFlags.NoNav | ImGuiWindowFlags.NoMove | ImGuiWindowFlags.NoBackground,
+        forceMainWindow: true)
+    {
+        this.plugin = plugin;
 
-    public void Draw()
+        // Always "open"; DrawConditions decides when it shows. It should act like a button, not a window:
+        // Escape doesn't close it, and it makes no sound, doesn't fade and can't be pinned.
+        IsOpen = true;
+        RespectCloseHotkey = false;
+        DisableWindowSounds = true;
+        DisableFadeInFadeOut = true;
+        ShowCloseButton = false;
+        AllowPinning = false;
+        AllowClickthrough = false;
+    }
+
+    /// <summary>Shows the button only while the Friend List tab is showing, and works out where it goes.</summary>
+    public override bool DrawConditions()
     {
         if (!plugin.Configuration.ShowFriendListButton)
-            return;
+            return false;
 
-        // Only while the Friend List tab is showing.
         var list = Plugin.GameGui.GetAddonByName<AtkUnitBase>("FriendList");
         if (!TryGetBounds(list, out var min, out var max))
-            return;
+            return false;
 
         var social = Plugin.GameGui.GetAddonByName<AtkUnitBase>("Social");
         if (TryGetBounds(social, out var socialMin, out var socialMax))
@@ -60,25 +76,20 @@ public sealed unsafe class FriendListButton
             position = new Vector2(max.X - width * 0.1435f - Gap - buttonSize.X, min.Y + width * 0.0245f - buttonSize.Y / 2);
         }
 
-        ImGuiHelpers.ForceNextWindowMainViewport();
-        ImGui.SetNextWindowPos(ImGuiHelpers.MainViewport.Pos + position);
+        Position = position; // Dalamud adds the main game window's own position
+        return true;
+    }
 
-        const ImGuiWindowFlags flags = ImGuiWindowFlags.NoDecoration | ImGuiWindowFlags.AlwaysAutoResize |
-                                       ImGuiWindowFlags.NoSavedSettings | ImGuiWindowFlags.NoFocusOnAppearing |
-                                       ImGuiWindowFlags.NoNav | ImGuiWindowFlags.NoMove | ImGuiWindowFlags.NoBackground;
+    public override void PreDraw() => ImGui.PushStyleVar(ImGuiStyleVar.WindowPadding, Vector2.Zero);
 
-        using (ImRaii.PushStyle(ImGuiStyleVar.WindowPadding, Vector2.Zero))
-        {
-            if (ImGui.Begin("##FriendListCleanupShortcut", flags))
-            {
-                if (ImGui.Button("FLC"))
-                    plugin.OpenMainUi();
-                if (ImGui.IsItemHovered())
-                    ImGui.SetTooltip($"Open Friend List Cleanup\nFriends: {plugin.Configuration.LastKnownFriendCount}/200");
-            }
+    public override void PostDraw() => ImGui.PopStyleVar();
 
-            ImGui.End();
-        }
+    public override void Draw()
+    {
+        if (ImGui.Button("FLC"))
+            plugin.OpenMainUi();
+        if (ImGui.IsItemHovered())
+            ImGui.SetTooltip($"Open Friend List Cleanup\nFriends: {plugin.Configuration.LastKnownFriendCount}/200");
     }
 
     /// <summary>

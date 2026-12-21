@@ -69,6 +69,7 @@ public sealed class Plugin : IDalamudPlugin
         // A warning in the server info bar when the friend list is nearly full, and a button on the game's Friend List.
         friendCountWarning = new FriendCountWarning(this);
         friendListButton = new FriendListButton(this);
+        windowSystem.AddWindow(friendListButton);
 
         // /flc is short and handy; /flcleanup is the fallback if another plugin already owns /flc.
 #if RESEARCH
@@ -86,7 +87,6 @@ public sealed class Plugin : IDalamudPlugin
         Framework.Update += PassiveCheck;
 
         PluginInterface.UiBuilder.Draw += windowSystem.Draw;
-        PluginInterface.UiBuilder.Draw += friendListButton.Draw;
         PluginInterface.UiBuilder.OpenMainUi += ToggleMainUi;
         PluginInterface.UiBuilder.OpenConfigUi += ToggleConfigUi;
     }
@@ -95,7 +95,6 @@ public sealed class Plugin : IDalamudPlugin
     {
         Framework.Update -= PassiveCheck;
         PluginInterface.UiBuilder.Draw -= windowSystem.Draw;
-        PluginInterface.UiBuilder.Draw -= friendListButton.Draw;
         PluginInterface.UiBuilder.OpenMainUi -= ToggleMainUi;
         PluginInterface.UiBuilder.OpenConfigUi -= ToggleConfigUi;
 
