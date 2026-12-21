@@ -1,5 +1,6 @@
 using System;
 using Dalamud.Game;
+using Dalamud.Game.ClientState.Conditions;
 using FFXIVClientStructs.FFXIV.Client.UI.Agent;
 using FFXIVClientStructs.FFXIV.Component.GUI;
 using Lumina.Excel.Sheets;
@@ -72,6 +73,12 @@ public sealed unsafe class FriendRemover
     // Step 1: open the game's menu for this friend.
     private void OpenMenu(ulong contentId, string name)
     {
+        if (GameIsBusy())
+        {
+            Fail($"Can't remove friends during a cutscene or loading screen. {name} wasn't removed.", closeMenu: false);
+            return;
+        }
+
         var result = FriendMenuOpener.Open(contentId, name);
         if (result != FriendMenuOpener.Result.Opened)
         {
@@ -86,6 +93,12 @@ public sealed unsafe class FriendRemover
     // Step 2: find "Remove from Friend List" in the menu and pick it.
     private void PickRemove(ulong contentId, string name)
     {
+        if (GameIsBusy())
+        {
+            Fail($"A cutscene or loading screen started. {name} wasn't removed.", closeMenu: true);
+            return;
+        }
+
         var friends = AgentFriendlist.Instance();
         var context = AgentContext.Instance();
         if (friends == null || context == null || context->CurrentContextMenu == null)
@@ -148,6 +161,13 @@ public sealed unsafe class FriendRemover
     // Step 3: answer Yes on the game's own confirmation dialog.
     private void AnswerYes(ulong contentId, string name, int attempt)
     {
+        // Checked again here because this is the step that sends the removal to the server.
+        if (GameIsBusy())
+        {
+            Fail($"A cutscene or loading screen started. {name} wasn't removed; if the game still asks, answer it yourself.", closeMenu: false);
+            return;
+        }
+
         var dialog = Plugin.GameGui.GetAddonByName<AtkUnitBase>("SelectYesno");
         var friends = AgentFriendlist.Instance();
 
@@ -179,6 +199,17 @@ public sealed unsafe class FriendRemover
         SetStatus($"Removed {name}.", false);
         Plugin.Log.Information($"Removed {name} from the friend list.");
     }
+
+    /// <summary>
+    /// True during cutscenes, loading screens and logging out, when you couldn't use the Friend List by hand either.
+    /// </summary>
+    private static bool GameIsBusy() => Plugin.Condition.Any(
+        ConditionFlag.BetweenAreas,
+        ConditionFlag.BetweenAreas51,
+        ConditionFlag.OccupiedInCutSceneEvent,
+        ConditionFlag.WatchingCutscene,
+        ConditionFlag.WatchingCutscene78,
+        ConditionFlag.LoggingOut);
 
     /// <summary>
     /// The game's own wording for "Remove from Friend List" in the player's language. We find the English text in the
