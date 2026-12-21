@@ -33,13 +33,17 @@ public sealed class Plugin : IDalamudPlugin
     private readonly WindowSystem windowSystem = new("FriendListCleanup");
     private readonly MainWindow mainWindow;
     private readonly ConfigWindow configWindow;
+#if RESEARCH
     private readonly ExploreWindow exploreWindow;
+#endif
     private readonly FriendContextMenu friendContextMenu;
     private readonly FriendCountWarning friendCountWarning;
     private readonly FriendListButton friendListButton;
+#if RESEARCH
     public FriendListCleanup.Research.FriendMenuLogger MenuLogger { get; } = new();
     public FriendListCleanup.Research.ChangeWatcher ChangeWatcher { get; } = new();
     public FriendListCleanup.Research.PageSaver PageSaver { get; } = new();
+#endif
     private bool shortCommandRegistered;
 
     public Plugin()
@@ -51,10 +55,12 @@ public sealed class Plugin : IDalamudPlugin
 
         mainWindow = new MainWindow(this);
         configWindow = new ConfigWindow(this);
-        exploreWindow = new ExploreWindow(this);
         windowSystem.AddWindow(mainWindow);
         windowSystem.AddWindow(configWindow);
+#if RESEARCH
+        exploreWindow = new ExploreWindow(this);
         windowSystem.AddWindow(exploreWindow);
+#endif
 
         // Our verdict in the game's own right-click menu on the Friend List.
         friendContextMenu = new FriendContextMenu(this);
@@ -64,7 +70,11 @@ public sealed class Plugin : IDalamudPlugin
         friendListButton = new FriendListButton(this);
 
         // /flc is short and handy; /flcleanup is the fallback if another plugin already owns /flc.
-        var help = new CommandInfo(OnCommand) { HelpMessage = "Open Friend List Cleanup. Add \"explore\" to see raw friend list data." };
+#if RESEARCH
+        var help = new CommandInfo(OnCommand) { HelpMessage = "Open Friend List Cleanup. Add \"explore\" for the research tools (Debug builds only)." };
+#else
+        var help = new CommandInfo(OnCommand) { HelpMessage = "Open Friend List Cleanup." };
+#endif
         shortCommandRegistered = CommandManager.AddHandler(ShortCommand, help);
         if (!shortCommandRegistered)
             Log.Warning($"{ShortCommand} is taken by another plugin; use {LongCommand} instead.");
@@ -91,9 +101,11 @@ public sealed class Plugin : IDalamudPlugin
         windowSystem.RemoveAllWindows();
         friendContextMenu.Dispose();
         friendCountWarning.Dispose();
+#if RESEARCH
         MenuLogger.Dispose();
         ChangeWatcher.Dispose();
         PageSaver.Dispose();
+#endif
         Scanner.Dispose();
 
         if (shortCommandRegistered)
@@ -118,11 +130,13 @@ public sealed class Plugin : IDalamudPlugin
 
     private void OnCommand(string command, string args)
     {
+#if RESEARCH
         if (args.Trim().Equals("explore", System.StringComparison.OrdinalIgnoreCase))
         {
             exploreWindow.Toggle();
             return;
         }
+#endif
 
         RefreshFriendList();
         mainWindow.Toggle();

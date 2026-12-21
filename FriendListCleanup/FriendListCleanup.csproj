@@ -12,4 +12,18 @@ Remove friends straight from the list when you agree. Open with /flc.</Descripti
     <!-- Needed to read the friend list from game memory -->
     <AllowUnsafeBlocks>true</AllowUnsafeBlocks>
   </PropertyGroup>
+
+  <!--
+    Research tools (Explore window, menu logger, change watcher, page saver, friend dump).
+    Debug builds include them, for working out what changed after a game patch.
+    Release builds (what GitHub and the official repo build) leave them out entirely.
+  -->
+  <PropertyGroup Condition="'$(Configuration)' == 'Debug'">
+    <DefineConstants>$(DefineConstants);RESEARCH</DefineConstants>
+  </PropertyGroup>
+  <ItemGroup Condition="'$(Configuration)' != 'Debug'">
+    <Compile Remove="Research/**" />
+    <Compile Remove="Windows/ExploreWindow.cs" />
+    <Compile Remove="Friends/FriendDump.cs" />
+  </ItemGroup>
 </Project>

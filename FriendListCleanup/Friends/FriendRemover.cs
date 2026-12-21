@@ -103,6 +103,7 @@ public sealed unsafe class FriendRemover
         var menu = context->CurrentContextMenu;
         var count = (int)menu->EventParams[0].UInt;
 
+#if RESEARCH
         // Dump the whole menu to the log (/xllog) so we can see exactly how the game laid it out.
         Plugin.Log.Information($"Menu for {name}: {count} items.");
         for (var slot = 0; slot < menu->EventParams.Length; slot++)
@@ -113,6 +114,7 @@ public sealed unsafe class FriendRemover
             var id = slot < menu->EventIds.Length ? menu->EventIds[slot] : (byte)0;
             Plugin.Log.Information($"  slot {slot}: {value.Type} \"{value.GetValueAsString()}\" eventId={id}");
         }
+#endif
 
         // Find "Remove from Friend List" by its text, among the real items only. Items are numbered from 0,
         // which is how the game numbers them when you click one.
@@ -131,7 +133,7 @@ public sealed unsafe class FriendRemover
 
         if (removeIndex < 0)
         {
-            Fail($"Couldn't find \"{RemoveText}\" in {name}'s menu. Nothing was removed. (Menu details are in /xllog.)", closeMenu: true);
+            Fail($"Couldn't find \"{RemoveText}\" in {name}'s menu. Nothing was removed.", closeMenu: true);
             return;
         }
 
