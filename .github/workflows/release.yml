@@ -52,6 +52,11 @@ jobs:
         with:
           dotnet-version: 10.0.x
 
+      # Stops the release if this version can't safely load data saved by every earlier one.
+      - name: Test saved data
+        if: steps.version.outputs.skip == 'false'
+        run: dotnet test FriendListCleanup.Tests
+
       - name: Download Dalamud
         if: steps.version.outputs.skip == 'false'
         shell: pwsh

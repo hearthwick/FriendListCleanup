@@ -23,7 +23,7 @@ public sealed class Scanner : IDisposable
     private CancellationTokenSource? cts;
 
     /// <summary>Guards the records, which the scan writes and the window reads at the same time.</summary>
-    public readonly object Gate = new();
+    public object Gate => config.Gate;
 
     /// <summary>Content IDs of everyone on the friend list right now, in game order.</summary>
     private List<ulong> current = new();
@@ -185,7 +185,8 @@ public sealed class Scanner : IDisposable
                     SaveOnFrameworkThread();
             }
 
-            config.LastScanUtc = DateTime.UtcNow;
+            lock (Gate)
+                config.LastScanUtc = DateTime.UtcNow;
         }
         catch (OperationCanceledException)
         {
@@ -362,7 +363,7 @@ public sealed class Scanner : IDisposable
     }
 
     private void SaveOnFrameworkThread()
-        => Plugin.Framework.RunOnFrameworkThread(() => { lock (Gate) config.Save(); });
+        => Plugin.Framework.RunOnFrameworkThread(config.Save);
 
     public void Dispose()
     {
