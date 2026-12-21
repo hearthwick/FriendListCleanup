@@ -26,4 +26,9 @@ Remove friends straight from the list when you agree. Open with /flc.</Descripti
     <Compile Remove="Windows/ExploreWindow.cs" />
     <Compile Remove="Friends/FriendDump.cs" />
   </ItemGroup>
+
+  <!-- Dalamud shows a dev plugin's icon from images/icon.png beside the DLL -->
+  <ItemGroup>
+    <None Include="../images/icon.png" Link="images/icon.png" CopyToOutputDirectory="PreserveNewest" />
+  </ItemGroup>
 </Project>
