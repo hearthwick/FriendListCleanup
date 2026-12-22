@@ -1,0 +1,56 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 306" width="960" height="306" role="img"><title>Example results with made-up names</title>
+<rect width="960" height="306" rx="12" fill="#1b2030"/>
+<path d="M0 12a12 12 0 0 1 12-12h936a12 12 0 0 1 12 12v32H0z" fill="#2c3856"/>
+<text x="20" y="28" font-size="15" fill="#eef1f7" font-weight="600" font-family="'Segoe UI', 'Helvetica Neue', Arial, sans-serif">Friend List Cleanup</text>
+<text x="50" y="74" font-size="14" fill="#b6c0d6" font-weight="600" font-family="'Segoe UI', 'Helvetica Neue', Arial, sans-serif">Friend</text>
+<text x="226" y="74" font-size="14" fill="#b6c0d6" font-weight="600" font-family="'Segoe UI', 'Helvetica Neue', Arial, sans-serif">Top job</text>
+<text x="310" y="74" font-size="14" fill="#b6c0d6" font-weight="600" font-family="'Segoe UI', 'Helvetica Neue', Arial, sans-serif">Newest achievement</text>
+<text x="482" y="74" font-size="14" fill="#b6c0d6" font-weight="600" font-family="'Segoe UI', 'Helvetica Neue', Arial, sans-serif">Seen online</text>
+<text x="606" y="74" font-size="14" fill="#b6c0d6" font-weight="600" font-family="'Segoe UI', 'Helvetica Neue', Arial, sans-serif">Profile change</text>
+<text x="760" y="74" font-size="14" fill="#b6c0d6" font-weight="600" font-family="'Segoe UI', 'Helvetica Neue', Arial, sans-serif">Verdict</text>
+<rect x="12" y="86" width="936" height="35" fill="#232a3d"/>
+<path transform="translate(31 103)" fill="#454d63" d="M0-7 2-2.2 7-2.2 3.2 1 4.6 6 0 3-4.6 6-3.2 1-7-2.2-2-2.2z"/>
+<text x="50" y="109" font-size="15" fill="#eef1f7" font-weight="400" font-family="'Segoe UI', 'Helvetica Neue', Arial, sans-serif">(Unable to Retrieve)</text>
+<text x="226" y="109" font-size="15" fill="#8f98ab" font-weight="400" font-family="'Segoe UI', 'Helvetica Neue', Arial, sans-serif">–</text>
+<text x="310" y="109" font-size="15" fill="#8f98ab" font-weight="400" font-family="'Segoe UI', 'Helvetica Neue', Arial, sans-serif">–</text>
+<text x="482" y="109" font-size="15" fill="#8f98ab" font-weight="400" font-family="'Segoe UI', 'Helvetica Neue', Arial, sans-serif">–</text>
+<text x="606" y="109" font-size="15" fill="#8f98ab" font-weight="400" font-family="'Segoe UI', 'Helvetica Neue', Arial, sans-serif">–</text>
+<text x="760" y="109" font-size="15" fill="#ef6a62" font-weight="400" font-family="'Segoe UI', 'Helvetica Neue', Arial, sans-serif">Character likely deleted</text>
+<path transform="translate(31 138)" fill="#454d63" d="M0-7 2-2.2 7-2.2 3.2 1 4.6 6 0 3-4.6 6-3.2 1-7-2.2-2-2.2z"/>
+<text x="50" y="144" font-size="15" fill="#eef1f7" font-weight="400" font-family="'Segoe UI', 'Helvetica Neue', Arial, sans-serif">Mira Thorne</text>
+<text x="226" y="144" font-size="15" fill="#eef1f7" font-weight="400" font-family="'Segoe UI', 'Helvetica Neue', Arial, sans-serif">90</text>
+<text x="310" y="144" font-size="15" fill="#eef1f7" font-weight="400" font-family="'Segoe UI', 'Helvetica Neue', Arial, sans-serif">Mar 4, 2025</text>
+<text x="482" y="144" font-size="15" fill="#8f98ab" font-weight="400" font-family="'Segoe UI', 'Helvetica Neue', Arial, sans-serif">–</text>
+<text x="606" y="144" font-size="15" fill="#8f98ab" font-weight="400" font-family="'Segoe UI', 'Helvetica Neue', Arial, sans-serif">none since Nov 3</text>
+<text x="760" y="144" font-size="15" fill="#ef6a62" font-weight="400" font-family="'Segoe UI', 'Helvetica Neue', Arial, sans-serif">Likely inactive</text>
+<rect x="12" y="156" width="936" height="35" fill="#232a3d"/>
+<path transform="translate(31 173)" fill="#454d63" d="M0-7 2-2.2 7-2.2 3.2 1 4.6 6 0 3-4.6 6-3.2 1-7-2.2-2-2.2z"/>
+<text x="50" y="179" font-size="15" fill="#eef1f7" font-weight="400" font-family="'Segoe UI', 'Helvetica Neue', Arial, sans-serif">Joss Wren</text>
+<text x="226" y="179" font-size="15" fill="#eef1f7" font-weight="400" font-family="'Segoe UI', 'Helvetica Neue', Arial, sans-serif">72</text>
+<text x="310" y="179" font-size="15" fill="#8f98ab" font-weight="400" font-family="'Segoe UI', 'Helvetica Neue', Arial, sans-serif">Hidden</text>
+<text x="482" y="179" font-size="15" fill="#8f98ab" font-weight="400" font-family="'Segoe UI', 'Helvetica Neue', Arial, sans-serif">–</text>
+<text x="606" y="179" font-size="15" fill="#8f98ab" font-weight="400" font-family="'Segoe UI', 'Helvetica Neue', Arial, sans-serif">none since Dec 8</text>
+<text x="760" y="179" font-size="15" fill="#f0a04b" font-weight="400" font-family="'Segoe UI', 'Helvetica Neue', Arial, sans-serif">Possibly inactive</text>
+<path transform="translate(31 208)" fill="#454d63" d="M0-7 2-2.2 7-2.2 3.2 1 4.6 6 0 3-4.6 6-3.2 1-7-2.2-2-2.2z"/>
+<text x="50" y="214" font-size="15" fill="#eef1f7" font-weight="400" font-family="'Segoe UI', 'Helvetica Neue', Arial, sans-serif">Elan Hart</text>
+<text x="226" y="214" font-size="15" fill="#eef1f7" font-weight="400" font-family="'Segoe UI', 'Helvetica Neue', Arial, sans-serif">100</text>
+<text x="310" y="214" font-size="15" fill="#8f98ab" font-weight="400" font-family="'Segoe UI', 'Helvetica Neue', Arial, sans-serif">Hidden</text>
+<text x="482" y="214" font-size="15" fill="#8f98ab" font-weight="400" font-family="'Segoe UI', 'Helvetica Neue', Arial, sans-serif">–</text>
+<text x="606" y="214" font-size="15" fill="#8f98ab" font-weight="400" font-family="'Segoe UI', 'Helvetica Neue', Arial, sans-serif">none since Dec 8</text>
+<text x="760" y="214" font-size="15" fill="#8f98ab" font-weight="400" font-family="'Segoe UI', 'Helvetica Neue', Arial, sans-serif">Can&#x27;t tell</text>
+<rect x="12" y="226" width="936" height="35" fill="#232a3d"/>
+<path transform="translate(31 243)" fill="#454d63" d="M0-7 2-2.2 7-2.2 3.2 1 4.6 6 0 3-4.6 6-3.2 1-7-2.2-2-2.2z"/>
+<text x="50" y="249" font-size="15" fill="#eef1f7" font-weight="400" font-family="'Segoe UI', 'Helvetica Neue', Arial, sans-serif">Corin Ashe</text>
+<text x="226" y="249" font-size="15" fill="#eef1f7" font-weight="400" font-family="'Segoe UI', 'Helvetica Neue', Arial, sans-serif">54</text>
+<text x="310" y="249" font-size="15" fill="#eef1f7" font-weight="400" font-family="'Segoe UI', 'Helvetica Neue', Arial, sans-serif">Dec 2, 2026</text>
+<text x="482" y="249" font-size="15" fill="#8f98ab" font-weight="400" font-family="'Segoe UI', 'Helvetica Neue', Arial, sans-serif">–</text>
+<text x="606" y="249" font-size="15" fill="#8f98ab" font-weight="400" font-family="'Segoe UI', 'Helvetica Neue', Arial, sans-serif">none since Dec 8</text>
+<text x="760" y="249" font-size="15" fill="#6fa8f5" font-weight="400" font-family="'Segoe UI', 'Helvetica Neue', Arial, sans-serif">New friend</text>
+<path transform="translate(31 278)" fill="#f2c94c" d="M0-7 2-2.2 7-2.2 3.2 1 4.6 6 0 3-4.6 6-3.2 1-7-2.2-2-2.2z"/>
+<text x="50" y="284" font-size="15" fill="#eef1f7" font-weight="400" font-family="'Segoe UI', 'Helvetica Neue', Arial, sans-serif">Aria Valen</text>
+<text x="226" y="284" font-size="15" fill="#eef1f7" font-weight="400" font-family="'Segoe UI', 'Helvetica Neue', Arial, sans-serif">100</text>
+<text x="310" y="284" font-size="15" fill="#eef1f7" font-weight="400" font-family="'Segoe UI', 'Helvetica Neue', Arial, sans-serif">Dec 19, 2026</text>
+<text x="482" y="284" font-size="15" fill="#5fc98a" font-weight="400" font-family="'Segoe UI', 'Helvetica Neue', Arial, sans-serif">Dec 20, 2026</text>
+<text x="606" y="284" font-size="15" fill="#5fc98a" font-weight="400" font-family="'Segoe UI', 'Helvetica Neue', Arial, sans-serif">Dec 15, 2026</text>
+<text x="760" y="284" font-size="15" fill="#5fc98a" font-weight="400" font-family="'Segoe UI', 'Helvetica Neue', Arial, sans-serif">Active</text>
+</svg>

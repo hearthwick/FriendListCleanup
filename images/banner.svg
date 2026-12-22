@@ -1,0 +1,19 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 260" width="960" height="260" role="img"><title>Friend List Cleanup: find friends who have stopped playing</title>
+<defs><linearGradient id="bg" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#33456b"/><stop offset="1" stop-color="#1c2640"/></linearGradient></defs>
+<rect width="960" height="260" rx="24" fill="url(#bg)"/>
+<text x="56" y="122" font-size="50" fill="#eef1f7" font-weight="700" font-family="'Segoe UI', 'Helvetica Neue', Arial, sans-serif">Friend List Cleanup</text>
+<text x="58" y="164" font-size="21" fill="#c3cce0" font-weight="400" font-family="'Segoe UI', 'Helvetica Neue', Arial, sans-serif">Find friends who have stopped playing,</text>
+<text x="58" y="194" font-size="21" fill="#c3cce0" font-weight="400" font-family="'Segoe UI', 'Helvetica Neue', Arial, sans-serif">and make room on a full friend list.</text>
+<rect x="650" y="34" width="254" height="192" rx="18" fill="#f5f2e8"/>
+<circle cx="680" cy="66" r="10" fill="#5fc98a"/>
+<text x="702" y="73" font-size="20" fill="#262b3b" font-weight="600" font-family="'Segoe UI', 'Helvetica Neue', Arial, sans-serif">Aria Valen</text>
+<circle cx="680" cy="109" r="10" fill="#6fa8f5"/>
+<text x="702" y="116" font-size="20" fill="#262b3b" font-weight="600" font-family="'Segoe UI', 'Helvetica Neue', Arial, sans-serif">Corin Ashe</text>
+<circle cx="680" cy="152" r="10" fill="#bfbdb5"/>
+<text x="702" y="159" font-size="20" fill="#a8a69e" font-weight="600" font-family="'Segoe UI', 'Helvetica Neue', Arial, sans-serif">Mira Thorne</text>
+<path d="M698 152h118" stroke="#d14540" stroke-width="3" stroke-linecap="round"/>
+<circle cx="680" cy="195" r="10" fill="#f0a04b"/>
+<text x="702" y="202" font-size="20" fill="#262b3b" font-weight="600" font-family="'Segoe UI', 'Helvetica Neue', Arial, sans-serif">Joss Wren</text>
+<circle cx="896" cy="214" r="34" fill="#1c2640"/><circle cx="896" cy="214" r="28" fill="#d94d45"/>
+<rect x="881" y="210" width="30" height="8" rx="4" fill="#fff"/>
+</svg>

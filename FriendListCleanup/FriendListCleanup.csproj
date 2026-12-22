@@ -1,13 +1,21 @@
 <?xml version="1.0" encoding="utf-8"?>
 <Project Sdk="Dalamud.NET.Sdk/15.0.0">
   <PropertyGroup>
-    <Version>0.3.0.0</Version>
+    <Version>0.3.1.0</Version>
     <!-- Manifest fields shown in /xlplugins -->
     <Author>Hearthwick</Author>
     <Name>Friend List Cleanup</Name>
     <Punchline>Find friends who have stopped playing, so you can make room on a full friend list.</Punchline>
     <Description>Checks each friend's public Lodestone page and flags who has probably stopped playing, with the reason.
-Remove friends straight from the list when you agree. Open with /flc.</Description>
+
+How to use it:
+1. Open your in-game Friend List once, then type /flc.
+2. Press Scan. The first scan of a full list takes a while.
+3. Hover over a verdict to see why. Click it to remove or star that friend.
+
+It gets better over a few weeks. Open your Friend List most days you play, so it can note who's online, and press Scan about once a week, so it can spot profile changes.
+
+Careful: Ctrl+click on a verdict removes that friend right away. The plugin answers the game's Yes prompt for you.</Description>
     <IconUrl>https://raw.githubusercontent.com/hearthwick/FriendListCleanup/main/images/icon.png</IconUrl>
     <Tags>friends;friend list;cleanup;social;lodestone</Tags>
     <!-- Needed to read the friend list from game memory -->
